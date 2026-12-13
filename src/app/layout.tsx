@@ -8,8 +8,8 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'sw
 const sourceSerif = Source_Serif_4({ subsets: ['latin'], variable: '--font-source-serif', display: 'swap' })
 
 export const metadata: Metadata = {
-  title: { default: 't-c.io', template: '%s | t-c.io' },
-  description: 'Developer, designer, and writer.',
+  title: { default: 'Temoso Chueu | Tech Support Specialist', template: '%s | t-c.io' },
+  description: 'Temoso Chueu is a Tech Support Specialist at Capitec Bank. Explore his software projects and writing.',
   metadataBase: new URL('https://t-c.io'),
 }
 

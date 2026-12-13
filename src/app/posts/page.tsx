@@ -38,13 +38,13 @@ export default async function PostsPage() {
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <time dateTime={post.date}>{formatDate(post.date)}</time>
               </div>
-              <h2 className="mt-2 text-xl font-semibold text-card-foreground group-hover:text-accent">
+              <h2 className="mt-2 text-xl font-semibold text-card-foreground group-hover:text-ring">
                 <Link href={post.href}>{post.title}</Link>
               </h2>
               <p className="mt-2 text-muted-foreground">{post.description}</p>
               <Link
                 href={post.href}
-                className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline"
+                className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-ring hover:underline"
               >
                 Read more <ArrowRight className="h-3 w-3" />
               </Link>

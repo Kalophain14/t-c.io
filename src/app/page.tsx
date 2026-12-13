@@ -1,50 +1,41 @@
-// app/page.tsx
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
 import { RotatingGreeting } from '@/components/RotatingGreetings'
-import { FEATURED_PROJECTS } from '@/lib/projects'
+import { featuredProject } from '@/lib/projects'
 
 export default function HomePage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-16 md:py-24">
-      <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-        <RotatingGreeting />, I&apos;m <span className="text-accent">Temoso</span>.
-      </h1>
-      <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-        I&apos;m the null before the object, the instance with no fixed zone, the query that finds signal where others find noise. I strip syntax to deploy something true. I am noone.
-      </p>
-      <div className="mt-8 flex flex-wrap gap-4">
-        <Link href="/about" className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90">
-          About me <ArrowRight className="h-4 w-4" />
-        </Link>
-        <Link href="/contact" className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-medium text-card-foreground transition-colors hover:bg-accent">
-          Get in touch
-        </Link>
-      </div>
-      <div className="mt-16">
-        <h2 className="text-sm font-medium uppercase tracking-wider text-muted-foreground">Featured Projects</h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          {FEATURED_PROJECTS.map((project) => (
-            <div key={project.id} className="group rounded-xl border border-border bg-card p-5 transition-colors hover:border-accent/20">
-              <h3 className="font-semibold text-card-foreground">{project.name}</h3>
-              <p className="mt-2 text-sm text-muted-foreground line-clamp-2">
-                {project.description}
-              </p>
-              <div className="mt-3 flex items-center gap-4 text-xs text-muted-foreground">
-                <span>{project.language}</span>
-              </div>
-              <a
-                href={project.html_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline"
-              >
-                View on GitHub <ArrowRight className="h-3 w-3" />
-              </a>
-            </div>
-          ))}
+    <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 md:py-24">
+      <section className="portfolio-hero pb-16 md:pb-24">
+        <h1 className="max-w-3xl font-serif text-4xl leading-tight tracking-tight sm:text-5xl">
+          <RotatingGreeting />,<br />
+          I&apos;m <span className="portfolio-highlight">Temoso Chueu</span>.
+        </h1>
+        <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+          I&apos;m a Tech Support Specialist at Capitec Bank. I build software and write about what I learn along the way.
+        </p>
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 font-medium">
+          <Link href="/projects" className="rounded-md bg-primary px-5 py-3 text-primary-foreground transition-opacity hover:opacity-85">
+            View my work <span aria-hidden="true">→</span>
+          </Link>
+          <Link href="/contact" className="py-3 underline decoration-border underline-offset-4 hover:decoration-current">
+            Get in touch
+          </Link>
         </div>
-      </div>
+      </section>
+
+      <section aria-labelledby="featured-work" className="grid gap-5 border-y border-border py-8 sm:grid-cols-[1fr_2fr] sm:gap-10">
+        <h2 id="featured-work" className="font-serif text-2xl">What I&apos;m building</h2>
+        <div>
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <h3 className="font-serif text-2xl tracking-tight"><span className="portfolio-highlight">{featuredProject.name}</span></h3>
+            <span className="text-sm text-muted-foreground">{featuredProject.status}</span>
+          </div>
+          <p className="mt-3 max-w-lg leading-relaxed text-muted-foreground">{featuredProject.description}</p>
+          <Link href="/projects#capitech" className="mt-4 inline-block text-sm font-medium underline underline-offset-4">
+            About {featuredProject.name} <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </section>
     </div>
   )
 }

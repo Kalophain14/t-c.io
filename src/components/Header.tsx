@@ -349,6 +349,9 @@ function MobileNavigation({ className }: { className?: string }) {
                       <MobileNavItem href="/uses" onNavigate={closeMenu}>
                         Uses
                       </MobileNavItem>
+                      <MobileNavItem href="/contact" onNavigate={closeMenu}>
+                        Contact
+                      </MobileNavItem>
                     </ul>
                   </nav>
                 </motion.div>
@@ -378,7 +381,7 @@ function NavItem({
         href={href}
         className={cn(
           'relative block px-3 py-2 transition',
-          isActive ? 'text-accent' : 'hover:text-accent',
+          isActive ? 'text-ring' : 'hover:text-ring',
         )}
       >
         {children}
@@ -405,6 +408,7 @@ function DesktopNavigation({
           <NavItem href="/posts">Posts</NavItem>
           <NavItem href="/projects">Projects</NavItem>
           <NavItem href="/uses">Uses</NavItem>
+          <NavItem href="/contact">Contact</NavItem>
         </ul>
       </div>
     </nav>
@@ -445,7 +449,7 @@ function ThemeToggle() {
             className="absolute inset-0 flex items-center justify-center"
           >
             {isDark ? (
-              <MoonIcon className="size-6 text-accent" />
+              <MoonIcon className="size-6 text-ring" />
             ) : (
               <SunIcon className="size-6 text-muted-foreground group-hover:text-foreground" />
             )}

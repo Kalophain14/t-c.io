@@ -21,7 +21,14 @@ export function RotatingGreeting() {
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
   useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+
     intervalRef.current = setInterval(() => {
+      if (reducedMotion.matches) {
+        setIndex((prev) => (prev + 1) % greetings.length)
+        return
+      }
+
       setOpacity(0)
 
       fadeTimeoutRef.current = setTimeout(() => {
@@ -44,7 +51,7 @@ export function RotatingGreeting() {
 
   return (
     <span
-      className="inline-block transition-opacity duration-300"
+      className="inline-block motion-safe:transition-opacity motion-safe:duration-300"
       style={{ opacity }}
     >
       {greetings[index]}

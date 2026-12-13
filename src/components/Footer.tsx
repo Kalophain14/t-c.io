@@ -10,7 +10,7 @@ function NavLink({
   children: React.ReactNode
 }) {
   return (
-    <Link href={href} className="transition hover:text-accent">
+    <Link href={href} className="transition hover:text-ring">
       {children}
     </Link>
   )
@@ -28,6 +28,7 @@ export function Footer() {
                 <NavLink href="/posts">Posts</NavLink>
                 <NavLink href="/projects">Projects</NavLink>
                 <NavLink href="/uses">Uses</NavLink>
+                <NavLink href="/contact">Contact</NavLink>
               </div>
               <p className="text-sm text-muted-foreground">
                 &copy; {new Date().getFullYear()} Temoso Chueu. All rights
