@@ -33,7 +33,7 @@ export default function HomePage() {
         <ul className="divide-y divide-border">
           <li className="pb-6">
             <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <h3 className="font-serif text-2xl tracking-tight">Two-zone AWS lab</h3>
+              <h3 className="font-serif text-2xl tracking-tight"><span className="portfolio-highlight">Two-zone AWS lab</span></h3>
               <span className="text-sm text-muted-foreground">Completed learning project</span>
             </div>
             <p className="mt-3 max-w-lg leading-relaxed text-muted-foreground">

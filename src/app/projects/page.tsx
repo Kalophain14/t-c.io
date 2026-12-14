@@ -50,7 +50,7 @@ export default function ProjectsPage() {
 
       <section id="aws-lab" aria-labelledby="aws-lab-title" className="mt-12 max-w-3xl scroll-mt-24 border-b border-border pb-8 sm:mt-16">
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <h2 id="aws-lab-title" className="font-serif text-2xl">Two-zone AWS lab</h2>
+          <h2 id="aws-lab-title" className="font-serif text-2xl"><span className="portfolio-highlight">Two-zone AWS lab</span></h2>
           <span className="text-sm text-muted-foreground">Completed learning project</span>
         </div>
         <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
