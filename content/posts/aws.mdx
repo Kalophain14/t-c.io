@@ -1,23 +1,59 @@
 ---
-title: "AWS Skill Centre, Cape Town"
+title: "Cloud, Certified"
 date: "2026-07-24"
-description: "Notes from stopping by the AWS Skill Centre in Cape Town while studying for the Cloud Practitioner certification."
-coverImage: "/images/posts/hello-world/cover.jpg"
+description: "How I studied for two AWS certifications, what I learned at the AWS Skill Centre in Cape Town, and the hands-on build that made it click."
+coverImage: "/images/posts/aws/front-view.jpg"
 images:
-  - src: "/images/posts/hello-world/aws-1.jpg"
-    alt: "Inside the AWS Skill Centre, Cape Town"
-  - src: "/images/posts/hello-world/aws-2.jpg"
-    alt: "AWS Skill Centre exhibits and learning space"
+  - src: "/images/posts/aws/IMG_7628.jpg"
+    alt: "Attendees with laptops facing a presentation screen"
+    caption: "A classroom session at the AWS Skill Centre in Cape Town."
+  - src: "/images/posts/aws/IMG_7635.jpg"
+    alt: "An Amazon-branded item beside a laptop showing AWS course material"
+    caption: "AWS Cloud Practitioner Essentials open during the visit."
+  - src: "/images/posts/aws/IMG_8401.jpg"
+    alt: "A display showing the AWS Cloud Practitioner and AI Practitioner badges"
+    caption: "A display at the centre featuring both foundational AWS certifications."
 ---
 
-I've been deep in AWS Cloud Practitioner (CLF-C02) prep for a while now working through a structured study roadmap, practice exams, spaced repetition, the usual grind of turning acronyms into actual understanding. So when the chance came up to visit the AWS Skill Centre in Cape Town, it felt like a good way to step away from the screen and see some of this in a more physical, hands-on setting.
+I passed both the AWS Certified Cloud Practitioner (CLF-C02) and AWS Certified AI Practitioner (AIF-C01) exams. Practice exams helped me figure out what to study next. A visit to the AWS Skill Centre in Cape Town and a small infrastructure build helped me understand why the material mattered.
 
-## Why go in person
+## How I studied
 
-Studying for a cloud certification is, ironically, a very screen-bound activity. Diagrams, practice questions, documentation — all abstract until you're standing somewhere built specifically to make those concepts tangible. A skill centre visit is a chance to ask questions out loud, see how concepts like regions, availability zones, and shared responsibility get explained to a room instead of a slide, and get a sense of the broader AWS ecosystem beyond exam objectives.
+I followed a structured study roadmap and used Stéphane Maarek's courses and practice exams for both certifications. After each practice exam, I reviewed every question I got wrong, read the explanation, and came back to the topic a few days later. Trying to explain a service from memory, including when I'd use it, showed me which acronyms I actually understood.
 
-## What it means for the certification push
+## Why I visited the Skill Centre in person
 
-None of this replaces the actual studying — the practice exams and active recall are still doing the heavy lifting toward CLF-C02. But a visit like this is a good checkpoint: a reminder of why the material matters beyond passing an exam, and useful context for topics that can feel dry on paper (billing and pricing, service categories, the sheer breadth of what "cloud" actually covers).
+Studying for a cloud certification is a lot of screen time. At the Skill Centre, I could ask questions out loud and hear how AWS Regions, Availability Zones and the shared responsibility model get explained to a room. The visit also gave me context for topics that felt dry on paper, like billing, pricing and the sheer range of AWS services.
 
-More updates as the exam prep continues.
+<PhotoGallery />
+
+During the demo, our tutor put this question to the room:
+
+> For core banking transaction data, is relational (RDS/Aurora) essentially mandatory because of ACID compliance, or are there real-world cases of banks using NoSQL for transactional data with other consistency safeguards in place?
+
+A practice exam might ask which database fits a scenario. A core banking system has to balance consistency, throughput, recovery and regulatory requirements, and those trade-offs can change the answer.
+
+My takeaway was that a relational database is a sensible default for a core ledger. ACID transactions are available in some NoSQL systems too. DynamoDB, for example, supports ACID transactions across items and tables within the same AWS account and Region. Safeguards such as idempotency keys, append-only records and reconciliation also matter. Idempotency keys can prevent a retry from posting a transaction twice, while reconciliation helps surface discrepancies.
+
+## The build that made it click
+
+I built a small setup in a single AWS Region:
+
+- A virtual private cloud (VPC) with subnets across two Availability Zones.
+- Two EC2 instances, one in each Availability Zone.
+- An Elastic Load Balancer distributing requests between the instances.
+- Security groups and network access control lists (NACLs) controlling traffic at the instance and subnet levels, respectively.
+- An internet gateway for public access and a NAT gateway for outbound internet access from private subnets.
+
+Seeing the load balancer send requests to both instances helped me understand how adding capacity can spread the load. It also made availability easier to reason about. If one Availability Zone becomes unavailable, the load balancer can keep routing requests to a healthy target in the other zone. The application can stay up as long as the remaining capacity and any dependencies it needs are available.
+
+## Tips for the exams
+
+- **Study services in context.** Trace a request from the load balancer to an EC2 instance, then work out which network rules let that request through.
+- **Take the practice exams after the course.** Use them to find the topics you only half understand.
+- **Review every wrong answer.** Read the explanation, then come back later and see if you can explain the answer without looking.
+- **Build something small.** Start with a setup you can explain end to end. Seeing the pieces work together makes the diagrams easier to remember.
+
+## What's next
+
+I'm preparing for the AWS Certified Solutions Architect – Associate (SAA) exam, which goes deeper into designing secure, resilient architectures. My friend Comfort and I are also building capiTech, a conversational AI assistant that helps branch staff troubleshoot hardware before escalating tickets. It gives me a real project to apply what I'm learning.

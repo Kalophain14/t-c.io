@@ -196,16 +196,67 @@
   isolation: isolate;
 }
 
-.portfolio-hero::before {
-  content: '';
+.portfolio-home-link {
+  background-color: #171210;
+  color: #fff;
+  outline-color: #e8562a;
+}
+
+.portfolio-home-link:hover {
+  background-color: #302019;
+}
+
+.portfolio-glow {
   position: absolute;
   z-index: -1;
+  inset: -2rem 0 0;
+  overflow: clip;
   pointer-events: none;
-  inset: -2rem 0 0 auto;
-  width: min(78%, 37rem);
-  background-image: radial-gradient(circle, currentColor 1px, transparent 1.5px);
-  background-size: 1rem 1rem;
-  color: #FE5101;
-  opacity: 0.35;
-  mask-image: radial-gradient(ellipse at 85% 20%, #000 0%, transparent 68%);
+  opacity: 0.32;
+}
+
+.portfolio-glow span {
+  position: absolute;
+  top: 20%;
+  right: 4%;
+  width: min(85%, 37rem);
+  height: 42%;
+  border-radius: 62% 38% 64% 36% / 55% 65% 35% 45%;
+  background:
+    radial-gradient(ellipse at 72% 34%, rgb(232 86 42 / 80%), transparent 62%),
+    radial-gradient(ellipse at 36% 62%, rgb(232 86 42 / 58%), transparent 65%);
+  filter: blur(18px);
+  transform-origin: 78% 42%;
+  transform: rotate(-18deg) scale(1.08, 0.78);
+  animation: portfolio-glow-drift 16s ease-in-out infinite;
+}
+
+.portfolio-glow span:nth-child(2) {
+  top: 38%;
+  right: 0;
+  transform: rotate(18deg) scale(0.92, 0.8);
+  --glow-end: translate(-12%, 16%) rotate(33deg) scale(1.08, 0.66);
+  animation-duration: 19s;
+  animation-delay: -7s;
+}
+
+.portfolio-glow span:nth-child(3) {
+  top: 12%;
+  right: 10%;
+  transform: rotate(-34deg) scale(0.78, 0.65);
+  --glow-end: translate(9%, 27%) rotate(-7deg) scale(1.13, 0.86);
+  animation-duration: 13s;
+  animation-delay: -4s;
+}
+
+@keyframes portfolio-glow-drift {
+  50% {
+    transform: var(--glow-end, translate(-14%, 20%) rotate(8deg) scale(1.18, 1.04));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-glow span {
+    animation: none;
+  }
 }

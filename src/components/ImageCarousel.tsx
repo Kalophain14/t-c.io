@@ -3,12 +3,17 @@
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 
-interface CarouselImage {
-  src: string
-  alt: string
-}
+import type { PostImage } from '@/lib/posts'
 
-export function ImageCarousel({ images = [] }: { images?: CarouselImage[] }) {
+export function ImageCarousel({
+  images = [],
+  sizes,
+  aspectRatio = 'video',
+}: {
+  images?: PostImage[]
+  sizes?: string
+  aspectRatio?: 'video' | 'square'
+}) {
   const [index, setIndex] = useState(0)
   const touchStartX = useRef<number | null>(null)
 
@@ -51,9 +56,9 @@ export function ImageCarousel({ images = [] }: { images?: CarouselImage[] }) {
   }
 
   return (
-    <div className="my-8">
+    <figure className="my-8">
       <div
-        className="relative aspect-video overflow-hidden rounded-xl bg-muted"
+        className={`relative overflow-hidden rounded-xl bg-muted ${aspectRatio === 'square' ? 'aspect-square' : 'aspect-video'}`}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
@@ -66,7 +71,7 @@ export function ImageCarousel({ images = [] }: { images?: CarouselImage[] }) {
               pointerEvents: i === index ? 'auto' : 'none',
             }}
           >
-            <Image src={image.src} alt={image.alt} fill className="object-cover" />
+            <Image src={image.src} alt={image.alt} fill sizes={sizes} className="object-contain" />
           </div>
         ))}
 
@@ -107,6 +112,12 @@ export function ImageCarousel({ images = [] }: { images?: CarouselImage[] }) {
           ))}
         </div>
       )}
-    </div>
+
+      {images[index]?.caption && (
+        <figcaption className="mt-3 text-center text-sm text-muted-foreground" aria-live="polite">
+          {images[index].caption}
+        </figcaption>
+      )}
+    </figure>
   )
 }

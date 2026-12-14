@@ -1,68 +1,64 @@
-// app/about/page.tsx
 import Image from 'next/image'
+import Link from 'next/link'
+import { featuredProject } from '@/lib/projects'
 
 export const metadata = { title: 'About' }
-
-const experiences = [
-  {
-    company: 'Noone Pty Ltd',
-    role: 'Owner & Junior Developer',
-    period: '2021 — Present',
-  },
-  {
-    company: 'Capitec Bank',
-    role: 'Tech Support Specialist',
-    period: '2023 — Present',
-  },
-]
 
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 md:py-24">
-      <h1 className="font-serif text-3xl tracking-tight text-foreground sm:text-4xl">About</h1>
+      <header className="grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-10">
+        <div>
+          <h1 className="font-serif text-3xl tracking-tight text-foreground sm:text-4xl">About</h1>
+          <p className="mt-4 text-xl leading-relaxed text-foreground">
+            I’m Temoso Chueu, a Tech Support Specialist at Capitec Bank.
+          </p>
+          <p className="mt-3 leading-relaxed text-muted-foreground">
+            This site is where I share what I build and what I learn along the way.
+          </p>
+        </div>
 
-      {/* Photo section */}
-      <div className="mt-8 flex justify-center md:justify-start">
-        <div className="relative h-40 w-40 overflow-hidden rounded-full border border-border md:h-48 md:w-48">
+        <div className="relative size-32 overflow-hidden rounded-2xl border border-border sm:size-44">
           <Image
             src="/images/profile.jpg"
             alt="Portrait of Temoso"
             fill
-            sizes="(min-width: 768px) 192px, 160px"
-            className="object-cover rotate-[-17deg] scale-125"
+            sizes="(min-width: 640px) 176px, 128px"
+            className="object-cover object-center"
             priority
           />
         </div>
+      </header>
+
+      <section aria-labelledby="about-experience" className="mt-10 border-t border-border pt-6">
+        <h2 id="about-experience" className="font-serif text-2xl text-foreground">Experience</h2>
+        <p className="mt-3 leading-relaxed text-muted-foreground">
+          I spent six years in financial services helping clients with insurance, credit and banking, then moved into IT support, where I fix hardware and software problems and train my colleagues. I enjoyed it enough to make tech my career.
+        </p>
+      </section>
+
+      <div className="mt-8 grid gap-6 border-t border-border pt-6 sm:grid-cols-2 sm:gap-10">
+        <section aria-labelledby="about-aws">
+          <h2 id="about-aws" className="font-serif text-2xl text-foreground">AWS certifications</h2>
+          <p className="mt-3 leading-relaxed text-muted-foreground">
+            I’m AWS Certified (Cloud Practitioner and AI Practitioner) and now studying for the Solutions Architect Associate.
+          </p>
+        </section>
+        <section aria-labelledby="about-capitech">
+          <h2 id="about-capitech" className="font-serif text-2xl text-foreground">Building capiTech</h2>
+          <p className="mt-3 leading-relaxed text-muted-foreground">
+            My friend {featuredProject.collaborator} and I are building capiTech, an AI assistant that helps branch staff troubleshoot hardware before they escalate a ticket.
+          </p>
+        </section>
       </div>
 
-      <div className="mt-8 space-y-5 text-muted-foreground">
-        <p className="text-xl leading-relaxed text-foreground">
-          I’m Temoso Chueu, a Tech Support Specialist at Capitec Bank with a background in banking, insurance, and administration. I also own Noone Pty Ltd.
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-6">
+        <p className="leading-relaxed text-foreground">
+          I’m open to opportunities across technology, including software development, cloud, and IT support.
         </p>
-        <h2 className="pt-5 font-serif text-2xl text-foreground">Listening first</h2>
-        <p className="leading-relaxed">
-          Working with clients taught me to listen closely and pay attention to the problems they ran into day to day. I bring that habit to software development. I want to understand how people work before I build something they’ll have to use.
-        </p>
-        <h2 className="pt-5 font-serif text-2xl text-foreground">Outside work</h2>
-        <p className="leading-relaxed">
-          I make music, play it, and love getting lost in a live set. I like the process of starting with a few sounds and shaping them into something of my own.
-        </p>
-
-        <h2 className="pt-5 font-serif text-2xl text-foreground">Experience</h2>
-        <div className="space-y-4">
-          {experiences.map((exp) => (
-            <div
-              key={exp.company}
-              className="rounded-lg border border-border bg-card p-4"
-            >
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h3 className="font-medium text-card-foreground">{exp.company}</h3>
-                <span className="text-sm text-muted-foreground">{exp.period}</span>
-              </div>
-              <p className="mt-1 text-sm text-muted-foreground">{exp.role}</p>
-            </div>
-          ))}
-        </div>
+        <Link href="/contact" className="link-underline inline-block font-medium">
+          Get in touch <span aria-hidden="true">→</span>
+        </Link>
       </div>
     </div>
   )

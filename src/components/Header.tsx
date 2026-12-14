@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useTheme } from '@/components/Providers'
@@ -17,7 +16,6 @@ import { cn } from '@/lib/utils'
 import { Container } from '@/components/Container'
 import { Halo } from '@/components/Halo'
 import { DialogOverlay } from '@/components/Dialog'
-import avatarImage from '@/images/brian-avatar'
 import {
   bouncy,
   bouncySpring,
@@ -432,13 +430,13 @@ function ThemeToggle() {
     <button
       type="button"
       aria-label={mounted ? `Switch to ${otherTheme} theme` : 'Toggle theme'}
-      className="group relative overflow-hidden rounded-full bg-card/90 px-3 py-2 shadow-lg ring-1 shadow-foreground/5 ring-border backdrop-blur-sm transition dark:bg-muted/90 dark:hover:ring-foreground/20"
+      className="group relative overflow-hidden rounded-full bg-card/90 p-2 shadow-lg ring-1 shadow-foreground/5 ring-border backdrop-blur-sm transition dark:bg-muted/90 dark:hover:ring-foreground/20"
       onClick={() => setTheme(otherTheme)}
     >
       <div className="absolute inset-0 max-md:hidden">
         <Halo />
       </div>
-      <span className="relative z-10 block size-6 overflow-hidden">
+      <span className="relative z-10 block size-5 overflow-hidden">
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
             key={isDark ? 'dark' : 'light'}
@@ -449,9 +447,9 @@ function ThemeToggle() {
             className="absolute inset-0 flex items-center justify-center"
           >
             {isDark ? (
-              <MoonIcon className="size-6 text-ring" />
+              <MoonIcon className="size-5 text-ring" />
             ) : (
-              <SunIcon className="size-6 text-muted-foreground group-hover:text-foreground" />
+              <SunIcon className="size-5 text-muted-foreground group-hover:text-foreground" />
             )}
           </motion.span>
         </AnimatePresence>
@@ -466,54 +464,7 @@ function clamp(number: number, a: number, b: number) {
   return Math.min(Math.max(number, min), max)
 }
 
-function AvatarContainer({
-  className,
-  ...props
-}: React.ComponentPropsWithoutRef<'div'>) {
-  return (
-    <div
-      className={cn(
-        className,
-        'h-10 w-10 rounded-full bg-card/90 p-0.5 shadow-lg ring-1 shadow-foreground/5 ring-border backdrop-blur-sm dark:bg-muted/90',
-      )}
-      {...props}
-    />
-  )
-}
-
-function Avatar({
-  large = false,
-  className,
-  ...props
-}: Omit<React.ComponentPropsWithoutRef<typeof Link>, 'href'> & {
-  large?: boolean
-}) {
-  return (
-    <Link
-      href="/"
-      aria-label="Home"
-      className={cn(className, 'pointer-events-auto')}
-      {...props}
-    >
-      <Image
-        src={avatarImage}
-        alt="Temoso Chueu"
-        width={large ? 64 : 36}
-        height={large ? 64 : 36}
-        sizes={large ? '4rem' : '2.25rem'}
-        className={cn(
-          'rounded-full bg-muted object-cover',
-          large ? 'h-16 w-16' : 'h-9 w-9',
-        )}
-        priority
-      />
-    </Link>
-  )
-}
-
 export function Header() {
-  let isHomePage = usePathname() === '/'
-
   let headerRef = useRef<React.ElementRef<'div'>>(null)
 
   useEffect(() => {
@@ -559,20 +510,20 @@ export function Header() {
                 'var(--header-inner-position)' as React.CSSProperties['position'],
             }}
           >
-            <div className="relative flex gap-4">
-              <div className="flex flex-1">
-                <AvatarContainer>
-                  <Avatar />
-                </AvatarContainer>
-              </div>
-              <div className="flex flex-1 justify-end md:justify-center">
+            <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-4 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+              <Link
+                href="/"
+                aria-label="Home"
+                className="portfolio-home-link pointer-events-auto grid size-11 place-items-center justify-self-start rounded-full font-serif text-lg shadow-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
+              >
+                tc
+              </Link>
+              <div className="justify-self-end">
                 <MobileNavigation className="pointer-events-auto md:hidden" />
                 <DesktopNavigation className="pointer-events-auto hidden md:block" />
               </div>
-              <div className="flex justify-end md:flex-1">
-                <div className="pointer-events-auto">
-                  <ThemeToggle />
-                </div>
+              <div className="pointer-events-auto justify-self-end">
+                <ThemeToggle />
               </div>
             </div>
           </Container>

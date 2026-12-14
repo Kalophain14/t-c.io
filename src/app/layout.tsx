@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { Inter, Source_Serif_4 } from 'next/font/google'
+import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Layout } from '@/components/Layout'
 import { Providers } from '@/components/Providers'
 import '@/styles/tailwind.css'
@@ -33,6 +35,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="bg-background text-foreground antialiased">
         <Providers><Layout>{children}</Layout></Providers>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )

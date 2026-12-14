@@ -1,5 +1,6 @@
 export const featuredProject = {
   name: 'capiTech',
+  collaborator: 'Comfort',
   status: 'In development',
   description: 'A secure conversational AI assistant that helps IT Heroes troubleshoot branch hardware before escalating tickets to Tech Support Specialists.',
   hardwareScope: 'capiTech covers printers, DCPs, scanners, keyboards, and mice, with guidance for approved physical checks.',

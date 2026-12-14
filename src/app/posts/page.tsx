@@ -6,8 +6,13 @@ import { ArrowRight } from 'lucide-react'
 
 export const metadata = { title: 'Posts' }
 
+const featuredPostOrder: Record<string, number | undefined> = { aws: 0, techSpace: 1 }
+
 export default async function PostsPage() {
-  const posts = await getAllPosts()
+  const posts = (await getAllPosts()).sort(
+    (first, second) =>
+      (featuredPostOrder[first.slug] ?? 2) - (featuredPostOrder[second.slug] ?? 2),
+  )
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 md:py-24">
@@ -30,7 +35,9 @@ export default async function PostsPage() {
                   src={post.coverImage}
                   alt={post.title}
                   fill
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  className={post.slug === 'aws'
+                    ? 'object-contain'
+                    : 'object-cover transition-transform duration-300 group-hover:scale-105'}
                 />
               </Link>
             )}
